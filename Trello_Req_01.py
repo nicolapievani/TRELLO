@@ -1,6 +1,7 @@
+# 26/11/2025: Prima versione caricata
+
 import requests
 from datetime import datetime, timezone
-
 import os
 import configparser
 

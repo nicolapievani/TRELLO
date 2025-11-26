@@ -1,3 +1,5 @@
+# 26/11/2025: Prima versione caricata
+
 import Trello_Req_01 as Trello
 import tkinter as tk
 from tkinter import ttk, messagebox
