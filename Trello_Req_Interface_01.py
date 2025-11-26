@@ -17,7 +17,7 @@ APP_DESC = """IL SOFTWARE VIENE FORNITO "COSÌ COM’È", SENZA ALCUNA GARANZIA,
                 IN NESSUN CASO L’AUTORE SARÀ RESPONSABILE PER DANNI DERIVANTI
                 DALL’USO O DALL’IMPOSSIBILITÀ DI USARE IL SOFTWARE."""
 
-
+# Cliccando sul logo appare la finestra delle info
 def show_info():
     info = tk.Toplevel(root)
     info.title("Informazioni")
@@ -65,6 +65,13 @@ def show_info():
     btn = tk.Button(info, text="Chiudi", command=info.destroy, relief="flat", bg="black", fg="white", activebackground="black")
     canvas.create_window(210, 260, window=btn)
 
+def reset_data():
+    # Entry normale
+    titolo_entry.delete(0, "end")
+    # Text multilinea
+    descrizione_entry.delete("1.0", "end")
+    # Reimposta la data al giorno corrente
+    data_entry.set_date(datetime.date.today())
 
 def inserisci():
 
@@ -94,9 +101,11 @@ def inserisci():
     print(f"MACCHINA: {macchina}")
     print(f"DATA: {data_formattata}")
 
-    Trello.Inserisci(titolo, descrizione, categoria, priorita)
-
-    messagebox.showinfo("INFO", "L'inserimento è andato a buon fine.")
+    if Trello.Inserisci(titolo, descrizione, categoria, priorita):
+        reset_data()
+        messagebox.showinfo("INFO", "L'inserimento è andato a buon fine.")
+    else:
+        messagebox.showinfo("INFO", "Impossibile caricare i dati in TRELLO.")
 
 def start_move(event):
     root.x = event.x

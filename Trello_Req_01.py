@@ -19,9 +19,10 @@ def leggi_DataRoot():
 
     return data_root
 
-dataroot = leggi_DataRoot()
 
-def leggi_Config(dataroot: str):
+
+def leggi_Config():
+    dataroot = leggi_DataRoot()
     config = configparser.ConfigParser()
     config.read(dataroot, encoding="utf-8")
 
@@ -34,7 +35,7 @@ def leggi_Config(dataroot: str):
 
     return api_key, token, board_id
 
-API_KEY, TOKEN, BOARD_ID = leggi_Config(dataroot)
+API_KEY, TOKEN, BOARD_ID = leggi_Config()
 
 # Costruisco il riferimento all'applicazione → https://trello.com/b/clBWtLRJ/developssmart
 board_url = f'https://api.trello.com/1/boards/{BOARD_ID}/'
@@ -235,3 +236,4 @@ def Inserisci(_tit, _des, _labLs, _labPr):
         'token': TOKEN
     }
     response = requests.post(url_card, data=card_data)
+    return response.ok
